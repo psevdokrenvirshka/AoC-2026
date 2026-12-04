@@ -1,12 +1,9 @@
 from collections import Counter
 from math import prod
 
-# read components into a list and create a counter object
-components = []
+# create a Counter object based on input
 with open('./1/input.txt',) as f:
-    for component in f:
-        components.append(component.strip())
-component_counts = Counter(components)
+    component_counts = Counter(line.strip() for line in f)
 
 # extract the top and bottom 3 most common components
 top3 = [int(key) for key, _ in component_counts.most_common(3)]
