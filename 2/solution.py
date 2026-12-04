@@ -16,7 +16,7 @@ def calculate_distance(waypoint1:str, waypoint2:str):
     i_waypoint2 = waypoints.index(waypoint2)
 
     # distance has already been calculated, return it
-    if not distances[i_waypoint1][i_waypoint2] is None:
+    if distances[i_waypoint1][i_waypoint2] is not None:
         return distances[i_waypoint1][i_waypoint2]
 
     if i_waypoint2 > i_waypoint1: # waypoint 2 is after waypoint1
