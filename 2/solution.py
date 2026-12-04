@@ -1,5 +1,5 @@
 # read input
-original_program = ''
+original_program : str
 with open('./2/input.txt') as f:
     original_program = f.readline().strip()
 
