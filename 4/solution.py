@@ -17,7 +17,7 @@ def equal_substrings(str1:str, str2:str):
 def split_barcode(barcode:str, len_segment:int):
     if len(barcode) % len_segment != 0:
         barcode = barcode + '?'*(len_segment - (len(barcode) % len_segment))
-    segments = [barcode[i:i+len_segment] for i in range(0, len(barcode), len_segment)]
+    segments = (barcode[i:i+len_segment] for i in range(0, len(barcode), len_segment))
     return segments
 
 # return the minimum number of instructions needed to print a barcode
