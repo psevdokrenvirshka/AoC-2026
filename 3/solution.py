@@ -1,4 +1,7 @@
-"""Solution for day 3 of Advent of Code 2026"""
+"""
+Solution for day 3 of Advent of Code 2026
+Total: 115.1385s across 100 runs | Average per run: 1151.385110ms
+"""
 
 from pathlib import Path
 

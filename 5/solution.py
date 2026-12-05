@@ -1,4 +1,7 @@
-"""Solution for day 5 of Advent of Code 2026"""
+"""
+Solution for day 5 of Advent of Code 2026
+Total: 3.7736s across 100 runs | Average per run: 37.735926ms
+"""
 
 from pathlib import Path
 from re import fullmatch

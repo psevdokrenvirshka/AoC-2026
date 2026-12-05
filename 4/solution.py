@@ -1,4 +1,7 @@
-"""Solution for day 4 of Advent of Code 2026"""
+"""
+Solution for day 4 of Advent of Code 2026
+Total: 12.1243s across 100 runs | Average per run: 121.242680ms
+"""
 
 from itertools import zip_longest
 from pathlib import Path
