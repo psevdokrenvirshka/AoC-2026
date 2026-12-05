@@ -1,4 +1,7 @@
-"""Solution for day 1 of Advent of Code 2026"""
+"""
+Solution for day 1 of Advent of Code 2026
+Total: 0.1312s across 100 runs | Average per run: 1.312140ms
+"""
 
 from collections import Counter
 from math import prod
