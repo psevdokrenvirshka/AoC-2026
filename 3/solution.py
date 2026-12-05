@@ -1,11 +1,15 @@
 """Solution for day 3 of Advent of Code 2026"""
 
+from pathlib import Path
+
+INPUT_PATH = Path("./3/input.txt")
+
 TREE = "#"
 GROUND = "."
 
 
-# count all grid aligned squares that have point (i_row, i_left_col) as their top left corner
-def grid_squares_starting_at_point(forest, i_row, i_left_col):
+def grid_squares_starting_at_point(forest: list[str], i_row: int, i_left_col: int):
+    """Count all grid-aligned squares that have point (i_row, i_left_col) as their top left corner"""
 
     grid_squares = 0
 
@@ -27,41 +31,38 @@ def grid_squares_starting_at_point(forest, i_row, i_left_col):
     return grid_squares
 
 
-# count all skewed squares that have (row,col) as their top corner
 def skewed_squares_starting_at_point(forest, i_row, i_col):
+    """Count all skewed squares that have point (i_row, i_col) as their top corner"""
 
-    # return True if the coordinates are valid coordinates in a row after i_row
     def in_bounds(r=0, c=0):
-        return i_row <= r < len(forest) and 0 <= c < len(forest[0])
+        """Return True if the coordinates are valid coordinates in a row after i_row"""
+        return i_row <= r < len(forest) and 0 <= c < len(forest)
 
     skewed_squares = 0
 
     # no skewed squares can have an edge point as their top corner
-    if i_col == 0 or i_col == len(forest[0]) - 1:
+    if i_col == 0 or i_col == len(forest) - 1:
         return skewed_squares
 
     # for all in-bounds steps to the right and down, check if they form a valid square
     for r in range(1, len(forest) - i_row):
-        for c in range(1, len(forest[0]) - i_col):
-            if (  # noqa: SIM102
-                forest[i_row + r][i_col + c] == TREE
-            ):  # right corner, the coordinates are in bounds by definition
-                if (  # noqa: SIM102
-                    in_bounds(i_row + r + c, i_col - r + c)
-                    and forest[i_row + r + c][i_col - r + c] == TREE
-                ):  # bottom corner, rotate steps by 90 degrees clockwise
-                    if (
-                        in_bounds(i_row + c, i_col - r)
-                        and forest[i_row + c][i_col - r] == TREE
-                    ):
-                        skewed_squares += 1
+        for c in range(1, len(forest) - i_col):
+            if (
+                forest[i_row + r][i_col + c]
+                == TREE  # right corner, coordinates are in bounds by definition
+                and in_bounds(i_row + r + c, i_col - r + c)  # bottom corner
+                and forest[i_row + r + c][i_col - r + c] == TREE
+                and in_bounds(i_row + c, i_col - r)  # left corner
+                and forest[i_row + c][i_col - r] == TREE
+            ):
+                skewed_squares += 1
     return skewed_squares
 
 
 def main():
 
     forest = []
-    with open("./3/input.txt") as f:
+    with open(INPUT_PATH) as f:
         for line in f:
             forest.append(line.strip())
 

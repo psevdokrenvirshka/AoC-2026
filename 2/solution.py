@@ -1,13 +1,17 @@
 """Solution for day 2 of Advent of Code 2026"""
 
+from pathlib import Path
+
+INPUT_PATH = Path("./2/input.txt")
+
 # declare waypoint order
 WAYPOINTS = "roygbv"
 
 
-# return the distance between two WAYPOINTS
 def calculate_distance(waypoint1: str, waypoint2: str):
+    """Calculate the distance between the provided waypoints"""
 
-    # get the indices of the two WAYPOINTS in the waypoint order
+    # get the indices of the two waypoints in the waypoint order
     i_waypoint1 = WAYPOINTS.index(waypoint1)
     i_waypoint2 = WAYPOINTS.index(waypoint2)
 
@@ -15,12 +19,12 @@ def calculate_distance(waypoint1: str, waypoint2: str):
         return i_waypoint2 - i_waypoint1
     elif i_waypoint1 > i_waypoint2:  # waypoint1 is after waypoint2
         return len(WAYPOINTS) - i_waypoint1 + i_waypoint2
-    else:  # the WAYPOINTS are the same
+    else:  # the waypoints are the same
         return len(WAYPOINTS)
 
 
-# calculate the total path length for a specific starting waypoint and program
 def path_length(start: str, program: str):
+    """Calculate the total path length for a specific starting waypoint and program"""
 
     current_waypoint = start
     path_length = 0
@@ -32,9 +36,8 @@ def path_length(start: str, program: str):
 
 def main():
 
-    # read input
     original_program: str
-    with open("./2/input.txt") as f:
+    with open(INPUT_PATH) as f:
         original_program = f.readline().strip()
 
     # starting with 'r', for each waypoint, the furthest waypoint is itself, afterwards, its furthest neighbor is the one before it

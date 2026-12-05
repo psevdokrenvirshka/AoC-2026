@@ -1,10 +1,13 @@
 """Solution for day 4 of Advent of Code 2026"""
 
 from itertools import zip_longest
+from pathlib import Path
+
+INPUT_PATH = Path("./4/input.txt")
 
 
-# return True if all segments have the same value or '?' in the same positions, False otherwise
 def equal_segments(segments: list[str]):
+    """Check if all segments can be printed with the same instructions"""
 
     return all(
         len(set(position) - {"?"}) <= 1
@@ -12,8 +15,8 @@ def equal_segments(segments: list[str]):
     )
 
 
-# return the minimum number of instructions needed to print a barcode
 def min_code_per_barcode(barcode: str):
+    """Calculate the minimum number of instructions needed to print a barcode"""
 
     for len_segment in range(1, len(barcode)):
         segments = (
@@ -26,9 +29,8 @@ def min_code_per_barcode(barcode: str):
 
 def main():
 
-    # read input
     barcodes = []
-    with open("./4/input.txt") as f:
+    with open(INPUT_PATH) as f:
         for line in f:
             barcodes.append(line.strip())
 
